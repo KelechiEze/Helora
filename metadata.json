@@ -1,0 +1,6 @@
+{
+  "name": "Helora",
+  "description": "A highly-polished, beautifully animated landing page for Helora, a therapy and mindfulness brand, cloned with pixel-perfect accuracy and premium Framer Motion animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
