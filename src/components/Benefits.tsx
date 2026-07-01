@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
 
 export default function Benefits() {
+  const [hoveredSide, setHoveredSide] = useState<'left' | 'right' | null>(null);
+
   const bulletPoints = [
     "Stay consistent with your therapy journey",
     "Reflect on your emotions and growth",
@@ -16,7 +18,17 @@ export default function Benefits() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Text & Bullets */}
-          <div className="lg:col-span-6 text-left">
+          <div 
+            onMouseEnter={() => setHoveredSide('left')}
+            onMouseLeave={() => setHoveredSide(null)}
+            className={`lg:col-span-6 text-left transition-all duration-500 ease-out will-change-[filter,opacity,transform] ${
+              hoveredSide === 'left' 
+                ? 'blur-[3px] opacity-60 scale-[0.98]' 
+                : hoveredSide === 'right'
+                ? 'blur-0 opacity-100 scale-[1.03] z-10'
+                : 'blur-0 opacity-100 scale-100'
+            }`}
+          >
             {/* Section Tag */}
             <div className="flex items-center gap-2 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
@@ -38,13 +50,10 @@ export default function Benefits() {
             {/* Premium Bullet List */}
             <div className="flex flex-col gap-4">
               {bulletPoints.map((bullet, idx) => (
-                <motion.div 
+                <div 
                   key={idx}
-                  className="flex items-center gap-4 py-1"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.15 }}
+                  className="flex items-center gap-4 py-1 opacity-0 translate-x-[-20px] animate-[fadeIn_0.5s_ease-out_forwards]"
+                  style={{ animationDelay: `${idx * 0.15}s` }}
                 >
                   {/* Custom Check Circle */}
                   <div className="w-6 h-6 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
@@ -53,18 +62,22 @@ export default function Benefits() {
                   <span className="font-display text-base font-medium text-gray-800">
                     {bullet}
                   </span>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
 
           {/* Right Column: Serene Image */}
-          <motion.div 
-            className="lg:col-span-6 h-[420px] lg:h-[500px] rounded-[36px] overflow-hidden shadow-md relative"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+          <div 
+            onMouseEnter={() => setHoveredSide('right')}
+            onMouseLeave={() => setHoveredSide(null)}
+            className={`lg:col-span-6 h-[420px] lg:h-[500px] rounded-[36px] overflow-hidden shadow-md relative transition-all duration-500 ease-out will-change-[filter,opacity,transform] ${
+              hoveredSide === 'right'
+                ? 'blur-[3.5px] opacity-60 scale-[0.97]'
+                : hoveredSide === 'left'
+                ? 'blur-0 opacity-100 scale-[1.05] z-10 shadow-lg'
+                : 'blur-0 opacity-100 scale-100'
+            }`}
           >
             <img 
               src="https://images.unsplash.com/photo-1512438248247-f0f2a5a8b7f0?auto=format&fit=crop&q=80&w=1000" 
@@ -72,11 +85,25 @@ export default function Benefits() {
               className="absolute inset-0 w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-blue-100/5 mix-blend-multiply pointer-events-none" />
-          </motion.div>
+          </div>
 
         </div>
 
       </div>
+
+      {/* Add this CSS to your global styles or in a style tag */}
+      <style>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateX(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+      `}</style>
     </section>
   );
 }

@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Heart, Sparkles, Shield, Clock } from 'lucide-react';
 
 export default function WhyChooseUs() {
+  const [hoveredSide, setHoveredSide] = useState<'left' | 'right' | null>(null);
+
   const cards = [
     {
       title: "Personalized Care",
@@ -37,8 +39,17 @@ export default function WhyChooseUs() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
           
           {/* Left Column: Rich Context and Beautiful Graphic */}
-          <div className="lg:col-span-5 text-left flex flex-col justify-center">
-            
+          <div 
+            onMouseEnter={() => setHoveredSide('left')}
+            onMouseLeave={() => setHoveredSide(null)}
+            className={`lg:col-span-5 text-left flex flex-col justify-center transition-all duration-500 ease-out will-change-[filter,opacity,transform] ${
+              hoveredSide === 'left' 
+                ? 'blur-[3px] opacity-60 scale-[0.98]' 
+                : hoveredSide === 'right'
+                ? 'blur-0 opacity-100 scale-[1.03] z-10'
+                : 'blur-0 opacity-100 scale-100'
+            }`}
+          >
             {/* Section Tag */}
             <div className="flex items-center gap-2 mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
@@ -65,11 +76,20 @@ export default function WhyChooseUs() {
               />
               <div className="absolute inset-0 bg-emerald-800/5 mix-blend-multiply pointer-events-none" />
             </div>
-
           </div>
 
           {/* Right Column: Beautiful Bento-style 2x2 Grid */}
-          <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <div 
+            onMouseEnter={() => setHoveredSide('right')}
+            onMouseLeave={() => setHoveredSide(null)}
+            className={`lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 transition-all duration-500 ease-out will-change-[filter,opacity,transform] ${
+              hoveredSide === 'right'
+                ? 'blur-[3.5px] opacity-60 scale-[0.97]'
+                : hoveredSide === 'left'
+                ? 'blur-0 opacity-100 scale-[1.05] z-10'
+                : 'blur-0 opacity-100 scale-100'
+            }`}
+          >
             {cards.map((card, idx) => {
               const IconComp = card.icon;
               return (
